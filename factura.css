@@ -1,0 +1,235 @@
+/* ===== ESTILOS BASE ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e6f5ef, #d8f3ea);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.factura-container {
+    background: #ffffff;
+    width: 85%;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.factura-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== ENCABEZADO ===== */
+header {
+    text-align: center;
+    border-bottom: 3px solid #00C851;
+    padding-bottom: 20px;
+}
+
+header .logo {
+    width: 110px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    color: #00BFFF;
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #444;
+}
+
+/* ===== SECCIONES ===== */
+.cliente-info, 
+.productos, 
+.totales {
+    margin-top: 30px;
+}
+
+h3 {
+    color: #00C851;
+    border-bottom: 2px solid #00BFFF;
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+/* ===== TABLA DE PRODUCTOS ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #00BFFF;
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #f3f9f7;
+}
+
+tr:hover {
+    background-color: #e7f9f1;
+    transition: 0.2s;
+}
+
+/* ===== TOTALES ===== */
+.totales {
+    text-align: right;
+    margin-top: 25px;
+    font-size: 1.05em;
+}
+
+.totales p {
+    margin: 5px 0;
+}
+
+.totales .total {
+    font-size: 1.4em;
+    color: #00C851;
+    font-weight: bold;
+}
+
+/* ===== PIE DE PÁGINA ===== */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #e0f2e9;
+    color: #555;
+    font-weight: 500;
+}
+
+/* ===== BOTÓN ===== */
+button {
+    background: linear-gradient(90deg, #00BFFF, #00C851);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 200, 150, 0.3);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 200, 150, 0.4);
+    opacity: 0.95;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* ===== Tablets (pantallas entre 600px y 1024px) ===== */
+@media (max-width: 1024px) {
+    .factura-container {
+        width: 90%;
+        padding: 30px;
+        margin: 30px auto;
+    }
+
+    header h1 {
+        font-size: 1.7em;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 0.95em;
+    }
+
+    .totales {
+        font-size: 1em;
+    }
+
+    button {
+        padding: 10px 25px;
+        font-size: 15px;
+    }
+}
+
+/* ===== Teléfonos (pantallas menores a 600px) ===== */
+@media (max-width: 600px) {
+    body {
+        background: linear-gradient(135deg, #eafaf4, #dff8f0);
+    }
+
+    .factura-container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    header .logo {
+        width: 80px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    header p {
+        font-size: 0.9em;
+    }
+
+    h3 {
+        font-size: 1.1em;
+        text-align: center;
+    }
+
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    .totales {
+        text-align: center;
+        font-size: 0.95em;
+    }
+
+    .totales .total {
+        font-size: 1.2em;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 25px;
+    }
+
+    footer {
+        font-size: 0.85em;
+        padding: 15px;
+    }
+}

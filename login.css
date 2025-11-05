@@ -1,0 +1,196 @@
+/* ==== ESTILOS GENERALES ==== */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* ==== VIDEO DE FONDO ==== */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* ==== CAPA DE COLOR TRANSLÚCIDA ==== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 120, 120, 0.4);
+    z-index: -1;
+}
+
+/* ==== CONTENEDOR CENTRADO ==== */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ==== CAJA DE LOGIN ==== */
+.login-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    width: 330px;
+    text-align: center;
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* ==== ANIMACIÓN ==== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==== TÍTULO ==== */
+.login-box h2 {
+    color: #E0FFFF;
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 1.6em;
+}
+
+/* ==== CAMPOS ==== */
+.login-box .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.login-box label {
+    color: #E0FFFF;
+    font-size: 14px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #00E6B8;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-box input::placeholder {
+    color: #C8F6FF;
+}
+
+/* ==== BOTÓN ==== */
+.login-box button {
+    background: linear-gradient(90deg, #00BFFF, #00E676);
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 25px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    box-shadow: 0px 3px 10px rgba(0, 200, 255, 0.4);
+}
+
+.login-box button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(90deg, #00E676, #00BFFF);
+}
+
+/* ==== ENLACES ==== */
+.register-link a {
+    color: #C8F6FF;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    color: #00E676;
+    text-decoration: underline;
+}
+
+/* ==== ICONO CONTRASEÑA ==== */
+.toggle-password {
+    right: 10px;
+    top: 38px;
+    color: #00E6B8;
+    cursor: pointer;
+}
+
+/* ==== RESPONSIVO PARA TABLETS ==== */
+@media (max-width: 768px) {
+    .login-box {
+        width: 80%;
+        padding: 35px;
+        border-radius: 18px;
+    }
+
+    .login-box h2 {
+        font-size: 1.5em;
+    }
+
+    .login-box input {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    .login-box button {
+        font-size: 0.95em;
+        padding: 9px;
+    }
+}
+
+/* ==== RESPONSIVO PARA TELÉFONOS ==== */
+@media (max-width: 480px) {
+    body {
+        overflow: auto;
+    }
+
+    .login-container {
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+
+    .login-box {
+        width: 90%;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-box h2 {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+    }
+
+    .login-box label {
+        font-size: 13px;
+    }
+
+    .login-box input {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .login-box button {
+        font-size: 0.9em;
+        padding: 8px;
+        border-radius: 20px;
+    }
+
+    .register-link a {
+        font-size: 12px;
+    }
+}

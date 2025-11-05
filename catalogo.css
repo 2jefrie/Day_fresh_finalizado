@@ -1,0 +1,362 @@
+/* ==== AJUSTES GENERALES ==== */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #E6F7F9;
+    color: #083A46;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==== VIDEO DE FONDO ==== */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -999;
+    opacity: 0.6;
+    pointer-events: none; /* Para que no bloquee clics */
+    background-color: black; /* Por si el video tarda en cargar */
+}
+
+
+/* Fondo de respaldo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,191,255,0.1), rgba(0,200,81,0.1));
+    z-index: -1;
+}
+
+/* ==== NAVBAR ==== */
+.navbar-custom {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #00BFFF, #00C851);
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.navbar-custom .logo img {
+    width: 90px;
+    transition: transform 0.3s ease;
+}
+
+.navbar-custom .logo img:hover {
+    transform: scale(1.05);
+}
+
+.navbar-custom h1 {
+    color: #fff;
+    font-size: 1.6rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-custom ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-custom ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom ul li a:hover {
+    color: #FFD700;
+}
+
+/* ==== CAMPO DE BÚSQUEDA ==== */
+#searchInput {
+    margin: 20px auto;
+    padding: 8px 15px;
+    width: 50%;
+    border-radius: 25px;
+    border: 2px solid #00BFFF;
+    outline: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.85);
+    display: block;
+}
+
+#searchInput:focus {
+    border-color: #00C851;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.4);
+}
+
+/* ==== CATÁLOGO ==== */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 100px;
+    z-index: 1;
+}
+
+#catalog {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+    width: 90%;
+}
+
+/* ==== PRODUCTOS ==== */
+.product-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 2px solid #00BFFF;
+    border-radius: 15px;
+    text-align: center;
+    padding: 15px;
+    width: 230px;
+    box-shadow: 0px 6px 12px rgba(0, 191, 255, 0.25);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 200, 255, 0.35);
+    background: linear-gradient(180deg, #E0F7FA, #C8FCEA);
+    border-color: #00C851;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    color: #00695C;
+    margin: 8px 0;
+    font-weight: 600;
+}
+
+.product-card p {
+    font-size: 0.95rem;
+    color: #00796B;
+    margin-bottom: 10px;
+}
+
+.product-card button {
+    background: linear-gradient(90deg, #00BFFF, #00C851);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.product-card button:hover {
+    background: linear-gradient(90deg, #00C851, #00BFFF);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.4);
+}
+
+/* ==== FOOTER ==== */
+footer {
+    background: linear-gradient(90deg, #00C851, #00BFFF);
+    color: #fff;
+    padding: 35px 15px;
+    margin-top: 80px;
+    box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.3);
+    font-family: 'Roboto', sans-serif;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    width: 230px;
+    text-align: left;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.footer-section:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255,255,255,0.15);
+}
+
+.footer-section h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #E0FFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-section p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #F0F8FF;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 10px;
+    font-size: 12px;
+    color: #E0FFFF;
+}
+
+/* ==== RESPONSIVE ==== */
+
+/* --- TABLETS --- */
+@media (max-width: 1024px) {
+    .navbar-custom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .navbar-custom h1 {
+        font-size: 1.4rem;
+    }
+
+    #searchInput {
+        width: 70%;
+    }
+
+    .product-card {
+        width: 45%;
+    }
+
+    .footer-content {
+        justify-content: center;
+    }
+
+    .footer-section {
+        width: 45%;
+    }
+}
+
+/* --- TELÉFONOS --- */
+@media (max-width: 600px) {
+    .navbar-custom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 10px 20px;
+    }
+
+    .navbar-custom h1 {
+        font-size: 1.2rem;
+    }
+
+    .navbar-custom ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #searchInput {
+        width: 85%;
+        font-size: 0.9rem;
+    }
+
+    #catalog {
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .product-card {
+        width: 90%;
+        padding: 10px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .product-card h3 {
+        font-size: 1rem;
+    }
+
+    .product-card p {
+        font-size: 0.9rem;
+    }
+
+    .product-card button {
+        width: 100%;
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    footer {
+        padding: 25px 10px;
+        text-align: center;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-section {
+        width: 90%;
+        text-align: center;
+    }
+
+    .footer-section h2 {
+        font-size: 15px;
+    }
+
+    .footer-section p {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        font-size: 11px;
+    }
+}

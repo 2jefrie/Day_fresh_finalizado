@@ -1,0 +1,248 @@
+/* ==== ESTRUCTURA BASE PARA FOOTER FIJO ==== */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* empuja el footer hacia abajo */
+}
+
+/* ==== VIDEO DE FONDO ==== */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* ==== NAVBAR ==== */
+.navbar-custom {
+    background: linear-gradient(90deg, #00BFFF, #00C851);
+    padding: 10px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.navbar-custom .logo img {
+    width: 100px;
+}
+
+.navbar-custom h1 {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.navbar-custom ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.navbar-custom ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar-custom ul li a:hover,
+.navbar-custom ul li a.active {
+    color: #FFD700;
+}
+
+/* ==== SECCIÓN PRINCIPAL ==== */
+.pedidos-seccion {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 900px;
+    margin: 60px auto;
+    box-shadow: 0 4px 15px rgba(0, 191, 255, 0.25);
+}
+
+.titulo-select {
+    font-weight: 600;
+    font-size: 1.1em;
+    color: #007bff;
+}
+
+/* ==== DETALLE DE PEDIDO ==== */
+.detalle-pedido {
+    background-color: #E6F7F9;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: 0 3px 10px rgba(0, 191, 255, 0.2);
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    font-weight: 600;
+    color: #00BFFF;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #00BFFF;
+    background-color: white;
+    font-size: 14px;
+    resize: none;
+}
+
+/* ==== BOTÓN FACTURA ==== */
+.btn-factura {
+    display: inline-block;
+    background: linear-gradient(90deg, #00BFFF, #00C851);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 200, 255, 0.3);
+    text-align: center;
+}
+
+.btn-factura:hover {
+    background: linear-gradient(90deg, #00C851, #00BFFF);
+    transform: scale(1.05);
+}
+
+/* ==== FOOTER FIJO ==== */
+footer {
+    background: linear-gradient(90deg, #00C851, #00BFFF);
+    color: #fff;
+    padding: 35px 15px;
+    box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    margin-top: auto; /* mantiene el footer al final */
+    width: 100%;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.3);
+    margin-top: 15px;
+    padding-top: 8px;
+    font-size: 12px;
+}
+
+/* ==== RESPONSIVE PARA TABLETS ==== */
+@media (max-width: 1024px) {
+    .navbar-custom {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar-custom ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar-custom h1 {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    .pedidos-seccion {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .detalle-pedido {
+        padding: 20px;
+    }
+
+    .campo input,
+    .campo textarea {
+        font-size: 13px;
+    }
+
+    .btn-factura {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.95em;
+    }
+}
+
+/* ==== RESPONSIVE PARA TELÉFONOS ==== */
+@media (max-width: 600px) {
+    .navbar-custom {
+        padding: 10px 15px;
+    }
+
+    .navbar-custom .logo img {
+        width: 80px;
+    }
+
+    .navbar-custom h1 {
+        font-size: 1.2rem;
+    }
+
+    .navbar-custom ul {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .pedidos-seccion {
+        width: 95%;
+        margin: 30px auto;
+        padding: 18px;
+    }
+
+    .detalle-pedido {
+        padding: 18px;
+        font-size: 0.95em;
+    }
+
+    .campo label {
+        font-size: 13px;
+    }
+
+    .campo input,
+    .campo textarea {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .btn-factura {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9em;
+        border-radius: 20px;
+    }
+
+    footer {
+        padding: 25px 10px;
+        font-size: 13px;
+    }
+
+    .footer-bottom {
+        font-size: 11px;
+    }
+}

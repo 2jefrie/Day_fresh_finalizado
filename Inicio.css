@@ -1,0 +1,288 @@
+/* ==== AJUSTES GENERALES ==== */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    color: #083A46;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==== VIDEO DE FONDO ==== */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.8);
+}
+
+/* ==== ENCABEZADO ==== */
+header {
+    background: linear-gradient(90deg, #00BFFF, #00C851);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.header-logo {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    height: auto;
+}
+
+h1 {
+    font-size: 2em;
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==== CONTENEDOR PRINCIPAL ==== */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    padding-bottom: 180px;
+    z-index: 1;
+}
+
+.welcome {
+    font-size: 2.3em;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #007B7F;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.6);
+}
+
+.description {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    max-width: 90%;
+    color: #0B4C5F;
+    margin: 0 auto 30px;
+}
+
+/* ==== BOTONES ==== */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.explore-button {
+    background: linear-gradient(90deg, #00BFFF, #00E676);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 12px rgba(0, 200, 255, 0.4);
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.explore-button:hover {
+    background: linear-gradient(90deg, #00C851, #00BFFF);
+    transform: translateY(-3px);
+}
+
+/* ==== FOOTER ==== */
+footer {
+    background: linear-gradient(90deg, #00C851, #00BFFF);
+    color: #fff;
+    padding: 30px 15px;
+    margin-top: 50px;
+    box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    width: 230px;
+    text-align: left;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.footer-section:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255,255,255,0.15);
+}
+
+.footer-section h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #E0FFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-section p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #F0F8FF;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 10px;
+    font-size: 12px;
+    color: #E0FFFF;
+}
+
+.footer-section i {
+    color: #E0FFFF;
+    font-size: 14px;
+}
+
+/* ==== RESPONSIVE DESIGN ==== */
+
+/* === Tablets (pantallas entre 600px y 1024px) === */
+@media (max-width: 1024px) {
+    header {
+        padding: 15px;
+    }
+
+    .header-logo {
+        width: 70px;
+        left: 10px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .welcome {
+        font-size: 2em;
+    }
+
+    .description {
+        font-size: 1.1em;
+        max-width: 95%;
+    }
+
+    .explore-button {
+        max-width: 250px;
+        font-size: 0.95em;
+    }
+
+    footer {
+        padding: 25px 10px;
+    }
+
+    .footer-section {
+        width: 200px;
+    }
+}
+
+/* === Teléfonos (pantallas menores a 600px) === */
+@media (max-width: 600px) {
+    header {
+        padding: 15px 10px;
+    }
+
+    .header-logo {
+        position: static;
+        transform: none;
+        margin-bottom: 10px;
+        display: block;
+        margin: 0 auto 10px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .container {
+        padding: 15px;
+        padding-bottom: 120px;
+    }
+
+    .welcome {
+        font-size: 1.6em;
+        margin-bottom: 20px;
+    }
+
+    .description {
+        font-size: 1em;
+        line-height: 1.5;
+        margin-bottom: 25px;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .explore-button {
+        width: 90%;
+        font-size: 0.95em;
+        padding: 10px 20px;
+    }
+
+    footer {
+        padding: 20px 10px;
+        text-align: center;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .footer-section {
+        width: 90%;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .footer-section h2 {
+        font-size: 15px;
+    }
+
+    .footer-section p {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        font-size: 11px;
+    }
+}
